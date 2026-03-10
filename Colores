@@ -1,0 +1,68 @@
+import javax.swing.*;
+import java.awt.*;
+import javax.swing.border.Border;
+public class JOption
+{
+    static
+    {
+        Color NEGRO       = new Color(0x1A1A1A);  // se hace elfondo principal
+        Color NEGRO_PANEL = new Color(0x2B2B2B);  // se hace fondo de paneles internos
+        Color BLANCO      = new Color(0xEEEEEE);  // texto / bordes
+        Color GRIS_OSCURO = new Color(0x4A4A4A);  // scrollbar y botones
+        Color GRIS_HOVER  = new Color(0x606060);  // botones al pasar el mouse
+
+        // — Ventana / diálogo —
+        UIManager.put("OptionPane.background",          NEGRO);
+        UIManager.put("Panel.background",               NEGRO);
+        UIManager.put("OptionPane.messageForeground",   BLANCO);
+
+        // — Botones —
+        UIManager.put("Button.background",              GRIS_OSCURO);
+        UIManager.put("Button.foreground",              BLANCO);
+        UIManager.put("Button.focus",                   GRIS_OSCURO);
+        UIManager.put("Button.select",                  GRIS_HOVER);
+
+        // — Campo de texto (donde escribes) —
+        UIManager.put("TextField.background",           NEGRO_PANEL);
+        UIManager.put("TextField.foreground",           BLANCO);
+        UIManager.put("TextField.caretForeground",      BLANCO);
+        UIManager.put("TextField.border",
+                BorderFactory.createLineBorder(BLANCO, 1));
+
+        // — ComboBox (las listas desplegables) —
+        UIManager.put("ComboBox.background",            NEGRO_PANEL);
+        UIManager.put("ComboBox.foreground",            BLANCO);
+        UIManager.put("ComboBox.selectionBackground",   GRIS_OSCURO);
+        UIManager.put("ComboBox.selectionForeground",   BLANCO);
+        UIManager.put("List.background",                NEGRO_PANEL);
+        UIManager.put("List.foreground",                BLANCO);
+        UIManager.put("List.selectionBackground",       GRIS_OSCURO);
+        UIManager.put("List.selectionForeground",       BLANCO);
+
+        // — ScrollBar (la barra deslizante) —
+        UIManager.put("ScrollBar.background",           NEGRO_PANEL);
+        UIManager.put("ScrollBar.thumb",                GRIS_OSCURO);  // la parte que arrastras
+        UIManager.put("ScrollBar.thumbHighlight",       GRIS_HOVER);
+        UIManager.put("ScrollBar.thumbDarkShadow",      NEGRO);
+        UIManager.put("ScrollBar.track",                NEGRO_PANEL);
+        UIManager.put("ScrollBar.trackHighlight",       NEGRO_PANEL);
+
+        // — ScrollPane (el contenedor de la scrollbar) —
+        UIManager.put("ScrollPane.background",          NEGRO);
+        UIManager.put("ScrollPane.border",
+                BorderFactory.createLineBorder(BLANCO, 2));  // borde blanco exterior
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    //  Metodo auxiliar privado: crea el borde compuesto blanco+margen
+    //  que se reutiliza en verDatos y se puede usar en otros sitios
+    // ─────────────────────────────────────────────────────────────────────────
+    private static Border bordeOscuro()
+    {
+        // Capa exterior: borde blanco de 2px
+        Border lineaBlanca = BorderFactory.createLineBorder(new Color(0xEEEEEE), 2, true);
+        // Capa interior: margen vacío de 6px para que el contenido no pegue al borde
+        Border margen      = BorderFactory.createEmptyBorder(6, 6, 6, 6);
+        // Los dos juntos forman: [borde blanco] → [espacio] → [contenido]
+        return BorderFactory.createCompoundBorder(lineaBlanca, margen);
+    }
